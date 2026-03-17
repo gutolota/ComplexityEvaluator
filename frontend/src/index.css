@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource/archivo";
+@import "@fontsource/jetbrains-mono";
+
+@theme {
+  --color-brand: oklch(60% 0.2 45); /* Safety Orange */
+  --color-surface-base: oklch(98% 0 0);
+  --color-surface-elevated: oklch(100% 0 0);
+  --color-border-dim: oklch(90% 0 0);
+  --color-text-main: oklch(25% 0 0);
+  --color-text-muted: oklch(50% 0 0);
+  
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  background-color: var(--color-surface-base);
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+/* Custom Scrollbar for the Industrial Look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-dim);
+  border: 2px solid var(--color-surface-base);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+@layer base {
+  input[type="number"] {
+    appearance: textfield;
+  }
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+}
